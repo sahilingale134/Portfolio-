@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ====================================== -->
+    <!--      SAHIL INGALE CONTACT PAGE         -->
+    <!-- ====================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Sahil Ingale</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+
+        /* ====================================== */
+        /*              GLOBAL STYLES             */
+        /* ====================================== */
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        :root{
+            --bg:#050816;
+            --card:rgba(255,255,255,0.05);
+            --text:#ffffff;
+            --secondary:#c5c5c5;
+            --primary:#00f0ff;
+            --gradient:linear-gradient(135deg,#00f0ff,#8a2be2);
+            --shadow:0 10px 35px rgba(0,0,0,0.35);
+        }
+
+        body{
+            background:var(--bg);
+            font-family:'Poppins',sans-serif;
+            color:var(--text);
+            overflow-x:hidden;
+        }
+
+        section{
+            padding:100px 10%;
+        }
+
+        h1,h2,h3{
+            font-weight:700;
+        }
+
+        p{
+            color:var(--secondary);
+            line-height:1.8;
+        }
+
+        .section-title{
+            text-align:center;
+            font-size:44px;
+            margin-bottom:70px;
+            position:relative;
+        }
+
+        .section-title::after{
+            content:'';
+            width:120px;
+            height:4px;
+            background:var(--gradient);
+            position:absolute;
+            left:50%;
+            transform:translateX(-50%);
+            bottom:-15px;
+            border-radius:20px;
+        }
+
+        /* ====================================== */
+        /*              SCROLLBAR                 */
+        /* ====================================== */
+
+        ::-webkit-scrollbar{
+            width:10px;
+        }
+
+        ::-webkit-scrollbar-track{
+            background:#111;
+        }
+
+        ::-webkit-scrollbar-thumb{
+            background:linear-gradient(#00f0ff,#8a2be2);
+            border-radius:20px;
+        }
+
+        /* ====================================== */
+        /*                NAVBAR                  */
+        /* ====================================== */
+
+        header{
+            width:100%;
+            position:fixed;
+            top:0;
+            left:0;
+            z-index:1000;
+            background:rgba(0,0,0,0.35);
+            backdrop-filter:blur(14px);
+            border-bottom:1px solid rgba(255,255,255,0.08);
+        }
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:22px 10%;
+        }
+
+        .logo{
+            font-size:30px;
+            font-weight:800;
+            background:var(--gradient);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        nav ul{
+            display:flex;
+            gap:35px;
+            list-style:none;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:var(--primary);
+        }
+
+        /* ====================================== */
+        /*               HERO SECTION             */
+        /* ====================================== */
+
+        .contact-hero{
+            min-height:70vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            text-align:center;
+            position:relative;
+        }
+
+        .contact-hero::before{
+            content:'';
+            position:absolute;
+            width:500px;
+            height:500px;
+            background:#00f0ff20;
+            filter:blur(120px);
+            z-index:-1;
+        }
+
+        .contact-hero h1{
+            font-size:70px;
+            margin-bottom:20px;
+        }
+
+        .contact-hero p{
+            max-width:700px;
+            font-size:18px;
+        }
+
+        /* ====================================== */
+        /*              CONTACT AREA              */
+        /* ====================================== */
+
+        .contact-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:40px;
+            margin-top:50px;
+        }
+
+        .glass-card{
+            background:var(--card);
+            border:1px solid rgba(255,255,255,0.08);
+            backdrop-filter:blur(12px);
+            border-radius:30px;
+            padding:40px;
+            box-shadow:var(--shadow);
+            transition:0.4s;
+        }
+
+        .glass-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .contact-info h3,
+        .contact-form h3{
+            font-size:30px;
+            margin-bottom:25px;
+        }
+
+        .contact-box{
+            display:flex;
+            align-items:center;
+            gap:18px;
+            margin-bottom:25px;
+        }
+
+        .contact-box i{
+            width:60px;
+            height:60px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            border-radius:50%;
+            background:rgba(255,255,255,0.08);
+            font-size:22px;
+            color:var(--primary);
+        }
+
+        .contact-box h4{
+            margin-bottom:5px;
+            font-size:18px;
+        }
+
+        /* ====================================== */
+        /*              SOCIAL ICONS              */
+        /* ====================================== */
+
+        .social-icons{
+            display:flex;
+            gap:18px;
+            margin-top:30px;
+        }
+
+        .social-icons a{
+            width:50px;
+            height:50px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:rgba(255,255,255,0.08);
+            color:white;
+            text-decoration:none;
+            transition:0.4s;
+            font-size:20px;
+        }
+
+        .social-icons a:hover{
+            background:var(--gradient);
+            transform:translateY(-5px);
+        }
+
+        /* ====================================== */
+        /*               CONTACT FORM             */
+        /* ====================================== */
+
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+        }
+
+        input,
+        textarea{
+            width:100%;
+            padding:18px;
+            border:none;
+            outline:none;
+            border-radius:15px;
+            background:rgba(255,255,255,0.06);
+            color:white;
+            font-size:16px;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        textarea{
+            resize:none;
+            height:180px;
+        }
+
+        input::placeholder,
+        textarea::placeholder{
+            color:#cfcfcf;
+        }
+
+        .btn{
+            padding:16px;
+            border:none;
+            border-radius:50px;
+            background:var(--gradient);
+            color:white;
+            font-size:17px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.4s;
+        }
+
+        .btn:hover{
+            transform:translateY(-5px);
+            box-shadow:0 10px 25px rgba(0,240,255,0.25);
+        }
+
+        /* ====================================== */
+        /*             GOOGLE MAP                 */
+        /* ====================================== */
+
+        .map-section iframe{
+            width:100%;
+            height:450px;
+            border:none;
+            border-radius:30px;
+            margin-top:50px;
+        }
+
+        /* ====================================== */
+        /*                FOOTER                  */
+        /* ====================================== */
+
+        footer{
+            text-align:center;
+            padding:35px;
+            border-top:1px solid rgba(255,255,255,0.08);
+            color:#999;
+            margin-top:70px;
+        }
+
+        /* ====================================== */
+        /*              RESPONSIVE                */
+        /* ====================================== */
+
+        @media(max-width:992px){
+
+            nav ul{
+                display:none;
+            }
+
+            .contact-hero h1{
+                font-size:50px;
+            }
+
+        }
+
+        @media(max-width:600px){
+
+            section{
+                padding:90px 7%;
+            }
+
+            .contact-hero h1{
+                font-size:40px;
+            }
+
+            .section-title{
+                font-size:34px;
+            }
+
+            .glass-card{
+                padding:30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ====================================== -->
+    <!--                NAVBAR                  -->
+    <!-- ====================================== -->
+
+    <header>
+
+        <nav>
+
+            <div class="logo">SAHIL.</div>
+
+            <ul>
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="about.html">About</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- ====================================== -->
+    <!--             HERO SECTION               -->
+    <!-- ====================================== -->
+
+    <section class="contact-hero">
+
+        <h1 data-aos="fade-up">
+            Get In Touch
+        </h1>
+
+        <p data-aos="fade-up" data-aos-delay="150">
+
+            Feel free to contact me for collaborations,
+            project discussions, internships, or technical opportunities.
+            I’m always open to learning and building innovative solutions.
+
+        </p>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!--             CONTACT SECTION            -->
+    <!-- ====================================== -->
+
+    <section id="contact">
+
+        <h2 class="section-title" data-aos="zoom-in">
+            Contact Information
+        </h2>
+
+        <div class="contact-container">
+
+            <!-- CONTACT INFO -->
+
+            <div class="glass-card contact-info" data-aos="fade-right">
+
+                <h3>Let's Connect</h3>
+
+                <div class="contact-box">
+
+                    <i class="fas fa-user"></i>
+
+                    <div>
+
+                        <h4>Name</h4>
+
+                        <p>Sahil Ingale</p>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-box">
+
+                    <i class="fas fa-graduation-cap"></i>
+
+                    <div>
+
+                        <h4>Profession</h4>
+
+                        <p>Electronics Engineering Student</p>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-box">
+
+                    <i class="fas fa-location-dot"></i>
+
+                    <div>
+
+                        <h4>Location</h4>
+
+                        <p>Pune, Maharashtra, India</p>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-box">
+
+                    <i class="fas fa-envelope"></i>
+
+                    <div>
+
+                        <h4>Email</h4>
+
+                        <p>yourmail@example.com</p>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-box">
+
+                    <i class="fas fa-phone"></i>
+
+                    <div>
+
+                        <h4>Phone</h4>
+
+                        <p>+91 XXXXX XXXXX</p>
+
+                    </div>
+
+                </div>
+
+                <!-- SOCIAL LINKS -->
+
+                <div class="social-icons">
+
+                    <a href="#">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CONTACT FORM -->
+
+            <div class="glass-card contact-form" data-aos="fade-left">
+
+                <h3>Send Message</h3>
+
+                <form>
+
+                    <input type="text"
+                        placeholder="Enter Your Name"
+                        required>
+
+                    <input type="email"
+                        placeholder="Enter Your Email"
+                        required>
+
+                    <input type="text"
+                        placeholder="Subject"
+                        required>
+
+                    <textarea placeholder="Write Your Message..."
+                        required></textarea>
+
+                    <button type="submit" class="btn">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!--              MAP SECTION               -->
+    <!-- ====================================== -->
+
+    <section class="map-section">
+
+        <h2 class="section-title" data-aos="zoom-in">
+            My Location
+        </h2>
+
+        <iframe
+            src="https://maps.google.com/maps?q=pune&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen
+            loading="lazy">
+        </iframe>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!--                FOOTER                  -->
+    <!-- ====================================== -->
+
+    <footer>
+
+        <p>
+            © 2026 Sahil Ingale | Modern Contact Portfolio Page
+        </p>
+
+    </footer>
+
+    <!-- ====================================== -->
+    <!--               AOS JS                   -->
+    <!-- ====================================== -->
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+
+        AOS.init({
+            duration:1200,
+            once:true
+        });
+
+    </script>
+
+</body>
+
+</html>

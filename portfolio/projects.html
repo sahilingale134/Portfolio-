@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ===================================== -->
+    <!--       SAHIL INGALE PROJECT PAGE       -->
+    <!-- ===================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | Sahil Ingale</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+
+        /* ===================================== */
+        /*            GLOBAL STYLES              */
+        /* ===================================== */
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        :root{
+            --bg:#050816;
+            --card:rgba(255,255,255,0.05);
+            --text:#ffffff;
+            --secondary:#c7c7c7;
+            --primary:#00f0ff;
+            --gradient:linear-gradient(135deg,#00f0ff,#8a2be2);
+            --shadow:0 10px 35px rgba(0,0,0,0.35);
+        }
+
+        body{
+            background:var(--bg);
+            color:var(--text);
+            font-family:'Poppins',sans-serif;
+            overflow-x:hidden;
+        }
+
+        section{
+            padding:100px 10%;
+        }
+
+        h1,h2,h3{
+            font-weight:700;
+        }
+
+        p{
+            color:var(--secondary);
+            line-height:1.8;
+        }
+
+        .section-title{
+            text-align:center;
+            font-size:44px;
+            margin-bottom:70px;
+            position:relative;
+        }
+
+        .section-title::after{
+            content:'';
+            width:120px;
+            height:4px;
+            background:var(--gradient);
+            position:absolute;
+            left:50%;
+            transform:translateX(-50%);
+            bottom:-15px;
+            border-radius:20px;
+        }
+
+        /* ===================================== */
+        /*             SCROLLBAR                 */
+        /* ===================================== */
+
+        ::-webkit-scrollbar{
+            width:10px;
+        }
+
+        ::-webkit-scrollbar-track{
+            background:#111;
+        }
+
+        ::-webkit-scrollbar-thumb{
+            background:linear-gradient(#00f0ff,#8a2be2);
+            border-radius:20px;
+        }
+
+        /* ===================================== */
+        /*               NAVBAR                  */
+        /* ===================================== */
+
+        header{
+            width:100%;
+            position:fixed;
+            top:0;
+            left:0;
+            z-index:1000;
+            background:rgba(0,0,0,0.35);
+            backdrop-filter:blur(14px);
+            border-bottom:1px solid rgba(255,255,255,0.08);
+        }
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:22px 10%;
+        }
+
+        .logo{
+            font-size:30px;
+            font-weight:800;
+            background:var(--gradient);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:35px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:var(--primary);
+        }
+
+        /* ===================================== */
+        /*             HERO SECTION              */
+        /* ===================================== */
+
+        .hero{
+            min-height:70vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            flex-direction:column;
+            text-align:center;
+            position:relative;
+        }
+
+        .hero::before{
+            content:'';
+            position:absolute;
+            width:500px;
+            height:500px;
+            background:#00f0ff20;
+            filter:blur(120px);
+            z-index:-1;
+        }
+
+        .hero h1{
+            font-size:72px;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            max-width:750px;
+            font-size:18px;
+        }
+
+        /* ===================================== */
+        /*             PROJECT GRID              */
+        /* ===================================== */
+
+        .projects-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+            gap:40px;
+        }
+
+        .project-card{
+            background:var(--card);
+            border-radius:30px;
+            overflow:hidden;
+            border:1px solid rgba(255,255,255,0.08);
+            backdrop-filter:blur(10px);
+            transition:0.4s;
+            box-shadow:var(--shadow);
+            position:relative;
+        }
+
+        .project-card:hover{
+            transform:translateY(-12px);
+        }
+
+        .project-image{
+            position:relative;
+            overflow:hidden;
+        }
+
+        .project-image img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+            transition:0.5s;
+        }
+
+        .project-card:hover img{
+            transform:scale(1.08);
+        }
+
+        .project-overlay{
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.55);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            opacity:0;
+            transition:0.4s;
+        }
+
+        .project-card:hover .project-overlay{
+            opacity:1;
+        }
+
+        .project-overlay a{
+            width:60px;
+            height:60px;
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:var(--gradient);
+            color:white;
+            font-size:22px;
+            text-decoration:none;
+        }
+
+        .project-content{
+            padding:30px;
+        }
+
+        .project-tags{
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+            margin-bottom:20px;
+        }
+
+        .project-tags span{
+            padding:8px 16px;
+            border-radius:50px;
+            background:rgba(255,255,255,0.08);
+            font-size:13px;
+            color:var(--primary);
+        }
+
+        .project-content h3{
+            font-size:28px;
+            margin-bottom:15px;
+        }
+
+        .project-buttons{
+            display:flex;
+            gap:15px;
+            margin-top:25px;
+        }
+
+        .btn{
+            padding:12px 25px;
+            border-radius:50px;
+            text-decoration:none;
+            font-weight:600;
+            transition:0.4s;
+        }
+
+        .btn-primary{
+            background:var(--gradient);
+            color:white;
+        }
+
+        .btn-outline{
+            border:2px solid var(--primary);
+            color:var(--primary);
+        }
+
+        .btn-primary:hover,
+        .btn-outline:hover{
+            transform:translateY(-5px);
+        }
+
+        .btn-outline:hover{
+            background:var(--primary);
+            color:black;
+        }
+
+        /* ===================================== */
+        /*            ACHIEVEMENTS                */
+        /* ===================================== */
+
+        .achievement-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+            margin-top:50px;
+        }
+
+        .achievement-card{
+            background:var(--card);
+            padding:40px;
+            border-radius:25px;
+            text-align:center;
+            border:1px solid rgba(255,255,255,0.08);
+            transition:0.4s;
+        }
+
+        .achievement-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .achievement-card i{
+            font-size:50px;
+            margin-bottom:20px;
+            background:var(--gradient);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .achievement-card h2{
+            font-size:42px;
+            margin-bottom:10px;
+        }
+
+        /* ===================================== */
+        /*               FOOTER                  */
+        /* ===================================== */
+
+        footer{
+            text-align:center;
+            padding:35px;
+            border-top:1px solid rgba(255,255,255,0.08);
+            color:#999;
+            margin-top:60px;
+        }
+
+        /* ===================================== */
+        /*             RESPONSIVE                */
+        /* ===================================== */
+
+        @media(max-width:992px){
+
+            nav ul{
+                display:none;
+            }
+
+            .hero h1{
+                font-size:52px;
+            }
+
+        }
+
+        @media(max-width:600px){
+
+            section{
+                padding:90px 7%;
+            }
+
+            .hero h1{
+                font-size:42px;
+            }
+
+            .section-title{
+                font-size:34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ===================================== -->
+    <!--               NAVBAR                  -->
+    <!-- ===================================== -->
+
+    <header>
+
+        <nav>
+
+            <div class="logo">SAHIL.</div>
+
+            <ul>
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="about.html">About</a></li>
+
+                <li><a href="projects.html">Projects</a></li>
+
+                <li><a href="contact.html">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- ===================================== -->
+    <!--             HERO SECTION              -->
+    <!-- ===================================== -->
+
+    <section class="hero">
+
+        <h1 data-aos="fade-up">
+            My Engineering Projects
+        </h1>
+
+        <p data-aos="fade-up" data-aos-delay="150">
+
+            Here are some of the major projects I have developed in the fields
+            of Embedded Systems, IoT, Electronics, CMOS Design, and Smart Automation.
+
+        </p>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!--            PROJECT SECTION            -->
+    <!-- ===================================== -->
+
+    <section>
+
+        <h2 class="section-title" data-aos="zoom-in">
+            Featured Projects
+        </h2>
+
+        <div class="projects-grid">
+
+            <!-- PROJECT 1 -->
+
+            <div class="project-card" data-aos="fade-up">
+
+                <div class="project-image">
+
+                    <img src="https://images.unsplash.com/photo-1581092921461-eab10380b9c9?q=80&w=1200&auto=format&fit=crop"
+                        alt="Parkinson Detection">
+
+                    <div class="project-overlay">
+
+                        <a href="#">
+                            <i class="fas fa-eye"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-tags">
+
+                        <span>STM32</span>
+
+                        <span>MPU6050</span>
+
+                        <span>Embedded</span>
+
+                    </div>
+
+                    <h3>Parkinson Detection System</h3>
+
+                    <p>
+
+                        Developed an Embedded System using STM32 and MPU6050 sensor
+                        for detecting tremors and monitoring Parkinson symptoms
+                        with real-time data processing.
+
+                    </p>
+
+                    <div class="project-buttons">
+
+                        <a href="#" class="btn btn-primary">
+                            Live Demo
+                        </a>
+
+                        <a href="#" class="btn btn-outline">
+                            Source Code
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROJECT 2 -->
+
+            <div class="project-card" data-aos="fade-up" data-aos-delay="150">
+
+                <div class="project-image">
+
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
+                        alt="Hydroponic">
+
+                    <div class="project-overlay">
+
+                        <a href="#">
+                            <i class="fas fa-eye"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-tags">
+
+                        <span>IoT</span>
+
+                        <span>Sensors</span>
+
+                        <span>Automation</span>
+
+                    </div>
+
+                    <h3>IoT Hydroponic Farming</h3>
+
+                    <p>
+
+                        Smart hydroponic farming system with automated monitoring,
+                        environmental sensing, and IoT-based control for efficient
+                        plant growth management.
+
+                    </p>
+
+                    <div class="project-buttons">
+
+                        <a href="#" class="btn btn-primary">
+                            Live Demo
+                        </a>
+
+                        <a href="#" class="btn btn-outline">
+                            Source Code
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROJECT 3 -->
+
+            <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+
+                <div class="project-image">
+
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
+                        alt="CMOS">
+
+                    <div class="project-overlay">
+
+                        <a href="#">
+                            <i class="fas fa-eye"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-tags">
+
+                        <span>CMOS</span>
+
+                        <span>LTspice</span>
+
+                        <span>Simulation</span>
+
+                    </div>
+
+                    <h3>CMOS Inverter Analysis</h3>
+
+                    <p>
+
+                        Performed CMOS inverter simulation and analysis using LTspice
+                        to evaluate switching delay, power dissipation,
+                        and transistor performance.
+
+                    </p>
+
+                    <div class="project-buttons">
+
+                        <a href="#" class="btn btn-primary">
+                            Live Demo
+                        </a>
+
+                        <a href="#" class="btn btn-outline">
+                            Source Code
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROJECT 4 -->
+
+            <div class="project-card" data-aos="fade-up">
+
+                <div class="project-image">
+
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
+                        alt="Cybersecurity">
+
+                    <div class="project-overlay">
+
+                        <a href="#">
+                            <i class="fas fa-eye"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-tags">
+
+                        <span>Cybersecurity</span>
+
+                        <span>Network</span>
+
+                        <span>Security</span>
+
+                    </div>
+
+                    <h3>Intrusion Detection System</h3>
+
+                    <p>
+
+                        Built a basic IDS project for monitoring suspicious
+                        traffic behavior and understanding network attack patterns
+                        in cybersecurity environments.
+
+                    </p>
+
+                    <div class="project-buttons">
+
+                        <a href="#" class="btn btn-primary">
+                            Live Demo
+                        </a>
+
+                        <a href="#" class="btn btn-outline">
+                            Source Code
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!--            ACHIEVEMENTS               -->
+    <!-- ===================================== -->
+
+    <section>
+
+        <h2 class="section-title" data-aos="zoom-in">
+            Project Highlights
+        </h2>
+
+        <div class="achievement-grid">
+
+            <div class="achievement-card" data-aos="fade-up">
+
+                <i class="fas fa-microchip"></i>
+
+                <h2>4+</h2>
+
+                <p>Major Engineering Projects</p>
+
+            </div>
+
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="100">
+
+                <i class="fas fa-code"></i>
+
+                <h2>6+</h2>
+
+                <p>Technical Skills Applied</p>
+
+            </div>
+
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="200">
+
+                <i class="fas fa-lightbulb"></i>
+
+                <h2>100%</h2>
+
+                <p>Hands-On Learning Experience</p>
+
+            </div>
+
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="300">
+
+                <i class="fas fa-laptop-code"></i>
+
+                <h2>2026</h2>
+
+                <p>Graduation Target Year</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!--               FOOTER                  -->
+    <!-- ===================================== -->
+
+    <footer>
+
+        <p>
+            © 2026 Sahil Ingale | Modern Project Portfolio
+        </p>
+
+    </footer>
+
+    <!-- ===================================== -->
+    <!--                AOS JS                 -->
+    <!-- ===================================== -->
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+
+        AOS.init({
+            duration:1200,
+            once:true
+        });
+
+    </script>
+
+</body>
+
+</html>
